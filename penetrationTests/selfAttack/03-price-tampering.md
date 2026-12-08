@@ -19,5 +19,5 @@ Content-Type: application/json
 ```
 Result: `HTTP/1.1 200 OK`; the order was accepted and stored with `price: 0.0001`, and a JWT fulfillment token was issued for the under-priced order.
 
-## Correction (not applied)
-Never trust client-supplied prices. On the server, look up each item's authoritative price by `menuId` from the menu and compute the order total server-side; reject or ignore any client-provided price.
+## Correction
+`addDinerOrder` looks up each `menuId` in the menu table and stores the database price and description. Client-supplied prices are ignored. Empty orders are rejected.

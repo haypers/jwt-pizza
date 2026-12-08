@@ -13,5 +13,5 @@ Ran Burp Suite Community **Intruder** (Sniper) against `PUT /api/auth` with a sm
 
 *(See Burp Intruder results screenshot submitted with the deliverable.)*
 
-## Correction (not applied)
-Add rate limiting / account lockout on repeated failed logins (e.g. per-IP and per-account throttling with exponential backoff), and consider CAPTCHA after N failures.
+## Correction
+`PUT`/`POST /api/auth` are rate-limited per IP (40/min in production). Ten failed logins for the same email in 15 minutes return HTTP 429.

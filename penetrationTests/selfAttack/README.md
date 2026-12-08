@@ -27,4 +27,4 @@
 ## Tested and found secure
 See [tested-secure.md](tested-secure.md) — SQL injection on login, and broken-access-control checks on admin endpoints.
 
-> Corrections are noted in each file but **not applied** — fixes will be made separately.
+> Corrections from this self-test have been applied in jwt-pizza-service and jwt-pizza. Additional hardening (franchise delete auth, SQL injection on profile update, JWT expiry, CORS allowlist, rate limits) is included in the same change set.

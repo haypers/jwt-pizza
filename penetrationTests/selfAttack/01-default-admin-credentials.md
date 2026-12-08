@@ -19,5 +19,5 @@ Content-Type: application/json
 ```
 Result: `HTTP/1.1 200 OK`, a valid JWT is returned, and the user object shows `"roles":[{"role":"admin"}]`.
 
-## Correction (not applied)
-Rotate the default admin password to a strong unique secret (and ideally remove/rename the default seed account) before and after any deploy. Never ship default credentials to a public environment.
+## Correction
+Do not treat `a@jwt.com` / `admin` as a production password. After deploy, rotate that account (or replace it) and clear the `auth` table so old JWTs die. Login now requires email and password, JWTs expire in 8 hours, and failed logins are rate-limited.

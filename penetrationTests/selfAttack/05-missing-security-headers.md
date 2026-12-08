@@ -14,5 +14,5 @@ curl -I https://pizza.ofthegoverned.com
 ```
 Missing from the response: `Strict-Transport-Security` (HSTS), `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, and `Referrer-Policy`.
 
-## Correction (not applied)
-Add the standard security headers (HSTS, CSP, X-Frame-Options/`frame-ancestors`, X-Content-Type-Options: nosniff, Referrer-Policy) at the CDN/frontend layer.
+## Correction
+The API sets HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy`. CORS only allowlists `https://pizza.ofthegoverned.com`. The frontend HTML includes a CSP meta tag; production sourcemaps are disabled.

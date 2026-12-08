@@ -17,5 +17,5 @@ Content-Type: application/json
 ```
 Result: `HTTP/1.1 403` with a response body containing a full stack trace, including an internal path such as `/usr/src/app/routes/franchiseRouter.js:88`.
 
-## Correction (not applied)
-Disable detailed error output in production. Return a generic error message to clients and log the stack trace server-side only.
+## Correction
+The Express error handler returns `{ message }` only. Stack traces stay in Grafana via `unhandledErrorLogger`.
