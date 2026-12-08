@@ -13,7 +13,7 @@ test.describe('diner account', () => {
     await page.getByRole('link', { name: 'Register' }).click();
     await page.getByPlaceholder('Full name').fill('New Diner');
     await page.getByPlaceholder('Email address').fill('n@jwt.com');
-    await page.getByPlaceholder('Password').fill('secret');
+    await page.getByPlaceholder('Password').fill('correct-horse');
     await page.getByRole('button', { name: 'Register' }).click();
 
     await expect(page.getByRole('link', { name: 'ND' })).toBeVisible();

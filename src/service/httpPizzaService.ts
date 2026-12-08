@@ -15,7 +15,7 @@ class HttpPizzaService implements PizzaService {
           credentials: 'include',
         };
 
-        const authToken = localStorage.getItem('token');
+        const authToken = sessionStorage.getItem('token') ?? localStorage.getItem('token');
         if (authToken) {
           options.headers['Authorization'] = `Bearer ${authToken}`;
         }
@@ -41,8 +41,12 @@ class HttpPizzaService implements PizzaService {
     });
   }
 
-  private storeToken(token: string) {
-    localStorage.setItem('token', token);
+  private storeToken(token?: string) {
+    if (!token) {
+      return;
+    }
+    sessionStorage.setItem('token', token);
+    localStorage.removeItem('token');
   }
 
   async login(email: string, password: string): Promise<User> {
@@ -57,9 +61,13 @@ class HttpPizzaService implements PizzaService {
     return Promise.resolve(user);
   }
 
-  logout(): void {
-    this.callEndpoint('/api/auth', 'DELETE');
-    localStorage.removeItem('token');
+  async logout(): Promise<void> {
+    try {
+      await this.callEndpoint('/api/auth', 'DELETE');
+    } finally {
+      sessionStorage.removeItem('token');
+      localStorage.removeItem('token');
+    }
   }
 
   async updateUser(updatedUser: User): Promise<User> {
@@ -78,10 +86,11 @@ class HttpPizzaService implements PizzaService {
 
   async getUser(): Promise<User | null> {
     let result: User | null = null;
-    if (localStorage.getItem('token')) {
+    if (sessionStorage.getItem('token') || localStorage.getItem('token')) {
       try {
         result = await this.callEndpoint('/api/user/me');
       } catch (e) {
+        sessionStorage.removeItem('token');
         localStorage.removeItem('token');
       }
     }

@@ -92,6 +92,7 @@ export default function Register(props: Props) {
                   value={password}
                   autoComplete="new-password"
                   required
+                  minLength={12}
                   onChange={(e) => setPassword(e.target.value)}
                   className="py-3 ps-11 pe-4 block w-full bg-white/10 border-white/20 text-white placeholder:text-white rounded-lg text-sm focus:border-white/30 focus:ring-white/30 sm:p-4 sm:ps-11"
                   placeholder="Password"

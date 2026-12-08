@@ -7,7 +7,7 @@ test('updateUser', async ({ page }) => {
   await page.getByRole('link', { name: 'Register' }).click();
   await page.getByRole('textbox', { name: 'Full name' }).fill('pizza diner');
   await page.getByRole('textbox', { name: 'Email address' }).fill(email);
-  await page.getByRole('textbox', { name: 'Password' }).fill('diner');
+  await page.getByRole('textbox', { name: 'Password' }).fill('correct-horse');
   await page.getByRole('button', { name: 'Register' }).click();
 
   await page.getByRole('link', { name: 'pd' }).click();
@@ -27,7 +27,7 @@ test('updateUser', async ({ page }) => {
   await page.getByRole('link', { name: 'Login' }).click();
 
   await page.getByRole('textbox', { name: 'Email address' }).fill(email);
-  await page.getByRole('textbox', { name: 'Password' }).fill('diner');
+  await page.getByRole('textbox', { name: 'Password' }).fill('correct-horse');
   await page.getByRole('button', { name: 'Login' }).click();
 
   await page.getByRole('link', { name: 'pd' }).click();
@@ -40,12 +40,13 @@ test('updateUser shows an error and keeps the dialog open when the email is take
   await page.getByRole('link', { name: 'Register' }).click();
   await page.getByRole('textbox', { name: 'Full name' }).fill('pizza diner');
   await page.getByRole('textbox', { name: 'Email address' }).fill(`taken${Math.floor(Math.random() * 10000)}@jwt.com`);
-  await page.getByRole('textbox', { name: 'Password' }).fill('diner');
+  await page.getByRole('textbox', { name: 'Password' }).fill('correct-horse');
   await page.getByRole('button', { name: 'Register' }).click();
 
   await page.getByRole('link', { name: 'pd' }).click();
   await page.getByRole('button', { name: 'Edit' }).click();
   await page.getByRole('textbox').nth(1).fill('a@jwt.com');
+  await page.locator('#current-password').fill('correct-horse');
   await page.getByRole('button', { name: 'Update' }).click();
 
   const dialog = page.locator('#hs-jwt-modal');

@@ -1,0 +1,44 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "CloudFront response headers policy for JWT Pizza frontend",
+  "Resources": {
+    "PizzaSecurityHeaders": {
+      "Type": "AWS::CloudFront::ResponseHeadersPolicy",
+      "Properties": {
+        "ResponseHeadersPolicyConfig": {
+          "Name": "jwt-pizza-security-headers",
+          "Comment": "HSTS, CSP, clickjacking, and MIME sniffing protections for pizza.ofthegoverned.com",
+          "SecurityHeadersConfig": {
+            "StrictTransportSecurity": {
+              "AccessControlMaxAgeSec": 31536000,
+              "IncludeSubdomains": true,
+              "Override": true
+            },
+            "ContentSecurityPolicy": {
+              "ContentSecurityPolicy": "default-src 'self'; connect-src 'self' https://pizza-service.ofthegoverned.com https://pizza-factory.cs329.click; img-src 'self' data: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+              "Override": true
+            },
+            "ContentTypeOptions": { "Override": true },
+            "FrameOptions": { "FrameOption": "DENY", "Override": true },
+            "ReferrerPolicy": { "ReferrerPolicy": "no-referrer", "Override": true }
+          },
+          "CustomHeadersConfig": {
+            "Items": [
+              {
+                "Header": "Permissions-Policy",
+                "Value": "camera=(), microphone=(), geolocation=()",
+                "Override": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "ResponseHeadersPolicyId": {
+      "Description": "Attach this policy to the CloudFront distribution's default cache behavior",
+      "Value": { "Ref": "PizzaSecurityHeaders" }
+    }
+  }
+}

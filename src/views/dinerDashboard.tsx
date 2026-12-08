@@ -19,6 +19,7 @@ export default function DinerDashboard(props: Props) {
   const nameRef = React.useRef<HTMLInputElement>(null);
   const emailRef = React.useRef<HTMLInputElement>(null);
   const passwordRef = React.useRef<HTMLInputElement>(null);
+  const currentPasswordRef = React.useRef<HTMLInputElement>(null);
 
   function closeEditDialog() {
     setTimeout(() => {
@@ -30,8 +31,15 @@ export default function DinerDashboard(props: Props) {
     const name = nameRef.current?.value;
     const email = emailRef.current?.value;
     const password = passwordRef.current?.value || undefined;
+    const currentPassword = currentPasswordRef.current?.value || undefined;
     if (!name && !email && !password) {
       closeEditDialog();
+      return;
+    }
+
+    const emailChanged = typeof email === 'string' && email.trim().toLowerCase() !== String(user.email || '').trim().toLowerCase();
+    if ((password || emailChanged) && !currentPassword) {
+      setUpdateMessage('current password is required');
       return;
     }
 
@@ -40,6 +48,7 @@ export default function DinerDashboard(props: Props) {
       name,
       email,
       password,
+      currentPassword: password || emailChanged ? currentPassword : undefined,
       roles: user.roles,
     };
 
@@ -74,7 +83,7 @@ export default function DinerDashboard(props: Props) {
     <View title="Your pizza kitchen">
       <div className="text-start py-8 px-4 sm:px-6 lg:px-8">
         <div className="hs-tooltip inline-block">
-          <img className="hs-tooltip-toggle relative inline-block size-[96px] rounded-full ring-2 ring-white hover:z-10" src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80" alt="Employee stock photo" />
+          <img className="hs-tooltip-toggle relative inline-block size-[96px] rounded-full ring-2 ring-white hover:z-10" src="/jwt-pizza-icon.png" alt="JWT Pizza diner" />
         </div>
         <Button
           title="Edit"
@@ -164,8 +173,10 @@ export default function DinerDashboard(props: Props) {
                 <input type="text" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue={user.name} ref={nameRef} />
                 <div className="font-semibold">email:</div>
                 <input type="email" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue={user.email} ref={emailRef} />
-                <div className="font-semibold">password:</div>
-                <input id="password" type="text" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue="" ref={passwordRef} />
+                <div className="font-semibold">current password:</div>
+                <input id="current-password" type="password" autoComplete="current-password" className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue="" ref={currentPasswordRef} />
+                <div className="font-semibold">new password:</div>
+                <input id="password" type="password" autoComplete="new-password" minLength={12} className="col-span-4 border border-gray-300 rounded-md p-1" defaultValue="" ref={passwordRef} />
               </div>
             </div>
             <div className="flex justify-end items-center gap-x-2 py-3 px-4 border-t  bg-slate-200 rounded-b-xl">
