@@ -216,7 +216,7 @@
 
 ---
 
-## Combined summary of learnings
+## Summary of learnings
 
 Hayden and Kyle both started from the same root jwt-pizza repository, so our self attacks turned up many of the same kinds of weaknesses in the shared base code: authentication gaps, SQL injection, price tampering, access-control checks, and information disclosure. Each of us found and fixed issues on our own deployment. Kyle found and fixed a login that accepted an email without a password, SQL injection in user updates and the franchise list, unauthenticated franchise deletion, price tampering, and database details exposed through `/api/docs`. Hayden found and fixed default admin credentials, price tampering, stack-trace disclosure, and missing security headers.
 
